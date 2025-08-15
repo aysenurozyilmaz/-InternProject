@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intern Application Form</title>
+    <link rel="stylesheet" href="/lib/bootstrap/css/bootstrap.min.css" />
+</head>
+<body>
+    <main class="container mt-4">
+        <h1>Intern Application Form</h1>
+        <form id="intern-application-form">
+            <div class="col-md-5">
+                <label for="FirstName" class="form-label">First name</label>
+                <input type="text" class="form-control" id="FirstName" name="FirstName" required>
+            </div>
+            <div class="col-md-5">
+                <label for="LastName" class="form-label">Last name</label>
+                <input type="text" class="form-control" id="LastName" name="LastName" required>
+            </div>
+            <div class="col-md-5">
+                <label for="Email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="Email" name="Email" required>
+            </div>
+            <div class="col-md-5">
+                <label for="Phone" class="form-label">Phone</label>
+                <input type="text" class="form-control" id="Phone" name="Phone" required>
+            </div>
+            <div class="col-md-5">
+                <label for="University" class="form-label">University</label>
+                <input type="text" class="form-control" id="University" name="University" required>
+            </div>
+            <div class="col-md-5">
+                <label for="Department" class="form-label">Department</label>
+                <input type="text" class="form-control" id="Department" name="Department" required>
+            </div>
+            <div class="col-md-5">
+                <label for="InternshipStart" class="form-label">Internship Start</label>
+                <input type="date" class="form-control" id="InternshipStart" name="InternshipStart" required>
+            </div>
+            <div class="col-md-5">
+                <label for="InternshipEnd" class="form-label">Internship End</label>
+                <input type="date" class="form-control" id="InternshipEnd" name="InternshipEnd" required>
+            </div>
+            <input type="radio" class="btn-check" name="applicationStatus" id="application-status" value="Applied" checked>
+            <button type="button" id="apply-btn" class="btn btn-primary mt-3">Apply</button>
+        </form>
+    </main>
+
+    <script>
+        document.getElementById('apply-btn').addEventListener('click', async function (e) {
+            e.preventDefault();
+            const form = document.getElementById('intern-application-form');
+            const formData = new FormData(form);
+
+            const data = {
+                FirstName: formData.get('FirstName'),
+                LastName: formData.get('LastName'),
+                Email: formData.get('Email'),
+                Phone: formData.get('Phone'),
+                University: formData.get('University'),
+                Department: formData.get('Department'),
+                InternshipStart: formData.get('InternshipStart') ? new Date(formData.get('InternshipStart')).toISOString() : null,
+                InternshipEnd: formData.get('InternshipEnd') ? new Date(formData.get('InternshipEnd')).toISOString() : null,
+                ApplicationStatus: formData.get('applicationStatus')
+            };
+
+            try {
+                const response = await fetch('https://localhost:7086/api/Interns', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                let responseData;
+                try {
+                    responseData = await response.json();
+                } catch {
+                    responseData = { message: "No valid JSON was received from the server." };
+                }
+
+                if (!response.ok) {
+                    console.error('API error:', responseData);
+                    alert('Error while submitting application: ' + (responseData.message || response.statusText));
+                    return;
+                }
+
+                console.log('Application successful: ', responseData);
+                           
+                alert(' Your application has been received successfully!');
+       
+                form.reset();
+
+            } catch (error) {
+                console.error('Network error:', error);
+                alert('Failed to connect to the server. Please check your internet connection.');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+@model InternApp.Models.List
+<div>
+  <h2>@Model.ListId</h2>
+  <p>@Model.FirstName</p>
+  <a asp-action="Get" asp-route-id="@Model.ListId">Get Details></Details></a>
+</div>
+<div>
+     <footer>
+ @RenderSection("Footer",false)
+  <div class="col-md-5">
+    <label for="FirstName" class="form-label">First name</label>
+    <input type="text" class="form-control is-invalid" id="FirstName" aria-describedby="FirstNameFeedback" required>
+    <div id="FirstNameFeedback" class="invalid-feedback">
+    </div>
+  </div>
+  <div class="col-md-5">
+    <label for="LastName" class="form-label">Last name</label>
+    <input type="text" class="form-control is-invalid" id="LastName" aria-describedby="LastNameFeedback" required>
+    <div id="LastNameFeedbackk" class="invalid-feedback"></div>
+    </div>
+  </div>
+  <div class="col-md-5">
+    <label for="Email" class="form-label">Email address</label>
+    <input type="text" class="form-control is-invalid" id="Email" aria-describedby="EmailFeedback" required>
+  <div id="EmailFeedback" class="invalid-feedback"></div>
+    </div>
+  </div>
+  <div class="col-md-5">
+    <label for="Phone" class="form-label">Phone</label>
+    <input type="text" class="form-control is-invalid" id="Phone" aria-describedby="PhoneFeedback" required>
+ <div id="PhoneFeedback" class="invalid-feedback">
+    </div>
+  </div>
+  <div class="col-md-5">
+    <label for="University" class="form-label">University</label>
+    <input type="text" class="form-control is-invalid" id="University" aria-describedby="UniversityFeedback" required>
+    <div id="Department" class="invalid-feedback"></div>
+    </div>
+  </div>
+  <div class="col-md-5">
+    <label for="Department" class="form-label">Department</label>
+    <input type="text" class="form-control is-invalid" id="Department" aria-describedby="DepartmentFeedback" required>
+   <div id="DepartmentFeedback" class="invalid-feedback"></div>
+    </div>
+  </div>
+  <div class="col-md-5">
+    <label for="InternshipStart" class="form-label">Internship Start</label>
+    <input type="text" class="form-control is-invalid" id="InternshipStart" aria-describedby="InternshipStartFeedback" required>
+    <div id="InternshipStartFeedback" class="invalid-feedback"></div>
+    </div>
+  </div>
+  <div class="col-md-5">
+    <label for="InternshipEnd" class="form-label">Internship End</label>
+    <input type="text" class="form-control is-invalid" id="InternshipEnd" aria-describedby="InternshipEndFeedback" required>
+   <div id="InternshipEndFeedback" class="invalid-feedback"></div>
+    </div>
+  </div>
+   <input type="radio" class="btn-check" name="options-outlined" id="success-outlined" autocomplete="off" checked>
+<label class="btn btn-outline-success" for="success-outlined">Apply</label>
+ </footer>
+</div>

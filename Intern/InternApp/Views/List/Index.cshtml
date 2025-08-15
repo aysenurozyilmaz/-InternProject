@@ -1,0 +1,15 @@
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@model List<List>
+
+    @section Footer{
+        
+    }
+
+    @foreach (List lst in Model)
+    {
+      <partial name="_ListIntern" model="@lst" />
+    }
